@@ -1,0 +1,27 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Build container
+        run: docker build --build-arg BASE_IMAGE="${{ vars.APPROVED_BASE_IMAGE || 'node:22-alpine' }}" -t app:${{ github.sha }} .
+      - name: Generate SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          image: app:${{ github.sha }}
+          format: spdx-json
+          output-file: sbom.spdx.json
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.spdx.json }

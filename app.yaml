@@ -1,0 +1,5 @@
+# Required by guardrail G7. Fill in before first merge.
+name: dispute-intake-tracker
+owner: claims-ops@example.com
+classification: internal        # public | internal | confidential | restricted
+data: synthetic-only            # demo uses no real customer data

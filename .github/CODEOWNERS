@@ -1,0 +1,6 @@
+# Guardrail G5: pipeline, container and auth changes need platform review.
+*                      @org/app-owners
+/.github/              @org/platform-reviewers
+/Dockerfile            @org/platform-reviewers
+/app.yaml              @org/platform-reviewers
+/server.js             @org/app-owners

@@ -1,0 +1,13 @@
+{
+  "name": "dispute-intake-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Golden-template starter app: a tiny dispute intake tracker (synthetic data).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {}
+}

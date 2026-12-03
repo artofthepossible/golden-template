@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispute Intake Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    input, select, button { padding: .5rem; font-size: 1rem; }
+    input { flex: 1; }
+    li { padding: .4rem 0; border-bottom: 1px solid #ddd; }
+    .tag { font-size: .8rem; padding: 0 .4rem; border-radius: 4px; background: #eef; margin-left: .4rem; }
+  </style>
+</head>
+<body>
+  <h1>Dispute Intake Tracker</h1>
+  <p>Demo data only. Do not enter real customer information.</p>
+  <form id="f">
+    <input id="title" placeholder="Describe the dispute" maxlength="120" required>
+    <select id="priority"><option>low</option><option selected>medium</option><option>high</option></select>
+    <button>Add</button>
+  </form>
+  <ul id="list"></ul>
+  <script>
+    const list = document.getElementById('list');
+    async function load() {
+      const r = await fetch('/api/disputes'); const items = await r.json();
+      list.replaceChildren(...items.map(d => {
+        const li = document.createElement('li');
+        li.textContent = `#${d.id} ${d.title}`;
+        const s = document.createElement('span'); s.className = 'tag'; s.textContent = `${d.priority} / ${d.status}`;
+        li.append(s); return li;
+      }));
+    }
+    document.getElementById('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      await fetch('/api/disputes', { method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ title: title.value, priority: priority.value }) });
+      title.value = ''; load();
+    });
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+name: App idea
+description: Describe an app or change in plain language. No technical knowledge needed.
+labels: [app-idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want the app to do?
+      description: Who uses it, what do they do with it, and what information is involved?
+    validations: { required: true }
+  - type: dropdown
+    id: data
+    attributes:
+      label: What kind of information will it handle?
+      options: [No customer data, Internal business data, Customer data, Not sure]
+    validations: { required: true }
